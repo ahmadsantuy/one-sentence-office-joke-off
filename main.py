@@ -67,6 +67,8 @@ def main() -> int:
     with open(path, "r", encoding="utf-8") as f:
         if f.read() != line + "\n":
             raise ValueError("entry.txt did not read back as written")
+    if os.path.getsize(path) != len((line + "\n").encode("utf-8")):
+        raise ValueError("entry.txt size mismatch after write")
     # Grader reads /output as another user: make the file world-readable.
     os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
     # Verify the grader can read it: the world-readable bit must be set.
